@@ -71,8 +71,24 @@ const heroCategoryPills = [
   },
 ];
 
+const heroBackgroundSlides = [
+  { src: "/images/classroom.jpeg", alt: "DizitalAdda Classroom Training" },
+  { src: "/images/campus/working-area.jpeg", alt: "DizitalAdda Student Workspace" },
+  { src: "/images/campus/WORKING.jpeg", alt: "DizitalAdda Practical Learning Lab" },
+  { src: "/images/campus/campus1.jpg", alt: "DizitalAdda Campus Workstations" },
+  { src: "/conference.jpg", alt: "DizitalAdda Conference & Mentorship Room" },
+];
+
 export default function Hero() {
   const [searchQuery, setSearchQuery] = useState("");
+  const [activeSlide, setActiveSlide] = useState(0);
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setActiveSlide((prev) => (prev + 1) % heroBackgroundSlides.length);
+    }, 4500);
+    return () => clearInterval(timer);
+  }, []);
 
   useEffect(() => {
     const updateNavHeight = () => {
@@ -115,13 +131,16 @@ export default function Hero() {
 
   return (
     <section id="dizitaladda-home-hero" className="dz-upgrad-hero">
-      {/* 1. Full-bleed background */}
+      {/* 1. Full-bleed background carousel */}
       <div className="dz-upgrad-hero-bg">
-        <img
-          src="/images/classroom.jpeg"
-          alt="DizitalAdda Learning Campus"
-          className="dz-upgrad-bg-img"
-        />
+        {heroBackgroundSlides.map((slide, idx) => (
+          <img
+            key={slide.src}
+            src={slide.src}
+            alt={slide.alt}
+            className={`dz-upgrad-bg-img${activeSlide === idx ? " is-active" : ""}`}
+          />
+        ))}
         <div className="dz-upgrad-overlay" />
       </div>
 
@@ -197,13 +216,27 @@ export default function Hero() {
       </div>
 
       {/* 3. Bottom Course Category Pills (matching Navbar second row) */}
-      <div className="dz-upgrad-pills-row" aria-label="Course categories">
-        {heroCategoryPills.map((pill) => (
-          <a key={pill.label} href={pill.href} className="dz-upgrad-pill">
-            <span className="dz-upgrad-pill-icon" aria-hidden="true">{pill.icon}</span>
-            <span className="dz-upgrad-pill-label">{pill.label}</span>
-          </a>
-        ))}
+      <div className="dz-upgrad-bottom-bar">
+        <div className="dz-upgrad-carousel-dots" aria-label="Hero background slides">
+          {heroBackgroundSlides.map((slide, idx) => (
+            <button
+              key={slide.src}
+              type="button"
+              aria-label={`Show slide ${idx + 1}`}
+              aria-current={activeSlide === idx ? "true" : undefined}
+              className={`dz-upgrad-carousel-dot${activeSlide === idx ? " is-active" : ""}`}
+              onClick={() => setActiveSlide(idx)}
+            />
+          ))}
+        </div>
+        <div className="dz-upgrad-pills-row" aria-label="Course categories">
+          {heroCategoryPills.map((pill) => (
+            <a key={pill.label} href={pill.href} className="dz-upgrad-pill">
+              <span className="dz-upgrad-pill-icon" aria-hidden="true">{pill.icon}</span>
+              <span className="dz-upgrad-pill-label">{pill.label}</span>
+            </a>
+          ))}
+        </div>
       </div>
     </section>
   );
