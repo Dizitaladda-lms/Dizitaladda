@@ -76,17 +76,52 @@
   backdrop-filter: blur(2px);
 }
 
-/* 2. Centered Content */
-.dz-upgrad-hero-center {
+/* 2. Two-Column Grid: Left Content + Right Video */
+.dz-upgrad-hero-grid {
   position: relative;
   z-index: 5;
   width: 100%;
-  max-width: 860px;
+  max-width: 1380px;
   margin: auto 0;
+  padding: 0 clamp(4px, 2vw, 24px);
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  align-items: center;
+  gap: clamp(24px, 4vw, 56px);
+}
+
+.dz-upgrad-hero-center {
+  position: relative;
+  width: 100%;
   display: flex;
   flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+}
+
+.dz-upgrad-hero-video-col {
+  width: 100%;
+  display: flex;
   align-items: center;
-  text-align: center;
+  justify-content: center;
+}
+
+.dz-upgrad-video-frame {
+  width: 100%;
+  max-width: 580px;
+  border-radius: 20px;
+  overflow: hidden;
+  background: #0f172a;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  box-shadow: 0 22px 50px rgba(15, 23, 42, 0.14), 0 4px 12px rgba(124, 58, 237, 0.08);
+}
+
+.dz-upgrad-video {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 440px;
+  object-fit: cover;
 }
 
 .dz-upgrad-title {
@@ -210,7 +245,7 @@
 .dz-upgrad-actions {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
+  justify-content: flex-start;
   gap: 12px;
   margin-top: 20px;
 }
@@ -257,14 +292,14 @@
   display: inline-flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-start;
   gap: 24px;
   margin-top: 22px;
-  padding: 12px 28px;
+  padding: 12px 26px;
   border-radius: 16px;
-  background: rgba(255, 255, 255, 0.86);
-  border: 1px solid rgba(15, 23, 42, 0.07);
-  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.05);
+  background: #f8fafc;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.04);
 }
 
 .dz-upgrad-stat {
@@ -388,6 +423,15 @@
     min-height: calc(100vh - 32px);
     padding: 94px 16px 20px;
     gap: 20px;
+  }
+  .dz-upgrad-hero-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    padding: 0;
+  }
+  .dz-upgrad-hero-center {
+    align-items: flex-start;
+    text-align: left;
   }
   .dz-upgrad-stats {
     gap: 16px;
