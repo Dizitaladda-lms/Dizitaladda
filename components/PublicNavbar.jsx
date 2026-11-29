@@ -732,7 +732,7 @@ export default function PublicNavbar() {
                   </div>
                   <div className="site-abroad-uni-list">
                     {indianUniversityStates[selectedState].universities.map((uni) => (
-                      <a key={uni.name} href="/degree-digital-marketing" className="site-abroad-uni-card">
+                      <a key={uni.name} href={`/indian-universities?state=${encodeURIComponent(indianUniversityStates[selectedState].state)}`} className="site-abroad-uni-card">
                         <strong>{uni.name}</strong>
                         <small>{uni.courses}</small>
                       </a>
@@ -740,7 +740,7 @@ export default function PublicNavbar() {
                   </div>
                   <div className="site-abroad-footer">
                     <span>100+ Tie-Up Indian Universities &amp; Colleges</span>
-                    <a href="/degree-digital-marketing">Explore All Indian Universities &rarr;</a>
+                    <a href="/indian-universities">Explore All Indian Universities &rarr;</a>
                   </div>
                 </div>
               </div>
@@ -783,7 +783,7 @@ export default function PublicNavbar() {
                   </div>
                   <div className="site-abroad-uni-list">
                     {studyAbroadCountries[selectedCountry].universities.map((uni) => (
-                      <a key={uni.name} href="/contact-us" className="site-abroad-uni-card">
+                      <a key={uni.name} href={`/study-abroad?country=${encodeURIComponent(studyAbroadCountries[selectedCountry].country)}`} className="site-abroad-uni-card">
                         <strong>{uni.name}</strong>
                         <small>{uni.courses}</small>
                       </a>
@@ -791,7 +791,7 @@ export default function PublicNavbar() {
                   </div>
                   <div className="site-abroad-footer">
                     <span>50+ Global Partner Universities Across 10+ Countries</span>
-                    <a href="/contact-us">Explore All Study Abroad Partners &rarr;</a>
+                    <a href="/study-abroad">Explore All Study Abroad Partners &rarr;</a>
                   </div>
                 </div>
               </div>
