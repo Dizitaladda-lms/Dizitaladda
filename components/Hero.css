@@ -56,7 +56,8 @@
   object-position: center;
   opacity: 0;
   transition: opacity 0.5s ease-in-out;
-  filter: contrast(1.03) saturate(1.04);
+  transform: scale(1.04);
+  filter: blur(4px) contrast(1.03) saturate(1.04);
 }
 
 .dz-upgrad-bg-img.is-active {
