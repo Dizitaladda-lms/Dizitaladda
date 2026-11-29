@@ -34,7 +34,7 @@
   overflow: hidden;
   font-family: var(--font-plus-jakarta-sans), "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   color: #111827;
-  background-color: #ffffff;
+  background-color: transparent;
 }
 
 .dz-upgrad-hero::before {
@@ -100,18 +100,19 @@
   backdrop-filter: blur(2px);
 }
 
-/* 2. Two-Column Grid: Left Content + Right Video */
+/* 2. Two-Column Grid: Left Content + Full-Screen Right Video */
 .dz-upgrad-hero-grid {
   position: relative;
   z-index: 5;
   width: 100%;
-  max-width: 1520px;
+  max-width: 1440px;
   margin: auto 0;
   padding: 0 clamp(8px, 2vw, 28px);
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
   align-items: center;
   gap: clamp(16px, 2.5vw, 36px);
+  pointer-events: none;
 }
 
 .dz-upgrad-hero-center {
@@ -121,33 +122,38 @@
   flex-direction: column;
   align-items: flex-start;
   text-align: left;
+  pointer-events: auto;
 }
 
 .dz-upgrad-hero-video-col {
-  width: 100%;
-  height: 100%;
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 52%;
+  z-index: 2;
   display: flex;
-  align-items: center;
-  justify-content: center;
+  align-items: stretch;
+  justify-content: stretch;
+  pointer-events: none;
+  mix-blend-mode: multiply;
 }
 
 .dz-upgrad-video-frame {
   width: 100%;
-  max-width: none;
+  height: 100%;
   background: transparent;
   border: none;
   box-shadow: none;
   overflow: hidden;
-  mix-blend-mode: multiply;
 }
 
 .dz-upgrad-video {
   display: block;
   width: 100%;
-  height: clamp(440px, 66vh, 680px);
-  max-height: none;
+  height: 100%;
   object-fit: cover;
-  filter: brightness(1.14) contrast(1.2);
+  filter: brightness(1.18) contrast(1.25);
 }
 
 .dz-upgrad-title {
@@ -458,6 +464,11 @@
   .dz-upgrad-hero-center {
     align-items: flex-start;
     text-align: left;
+  }
+  .dz-upgrad-hero-video-col {
+    position: relative;
+    width: 100%;
+    height: 300px;
   }
   .dz-upgrad-stats {
     gap: 16px;

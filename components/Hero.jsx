@@ -187,18 +187,21 @@ export default function Hero() {
           </div>
         </div>
 
-        {/* 2. Right Column: Hero Video */}
-        <div className="dz-upgrad-hero-video-col">
-          <div className="dz-upgrad-video-frame">
-            <video
-              src="/videos/hero-campus.mp4"
-              autoPlay
-              loop
-              muted
-              playsInline
-              className="dz-upgrad-video"
-            />
-          </div>
+        {/* 2. Right Column placeholder for grid alignment on desktop */}
+        <div aria-hidden="true" />
+      </div>
+
+      {/* Full-Height Right-Side Hero Video */}
+      <div className="dz-upgrad-hero-video-col">
+        <div className="dz-upgrad-video-frame">
+          <video
+            src="/videos/hero-campus.mp4"
+            autoPlay
+            loop
+            muted
+            playsInline
+            className="dz-upgrad-video"
+          />
         </div>
       </div>
 
