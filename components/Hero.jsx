@@ -86,7 +86,7 @@ export default function Hero() {
   useEffect(() => {
     const timer = setInterval(() => {
       setActiveSlide((prev) => (prev + 1) % heroBackgroundSlides.length);
-    }, 4500);
+    }, 2000);
     return () => clearInterval(timer);
   }, []);
 
