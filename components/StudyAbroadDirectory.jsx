@@ -92,31 +92,40 @@ export default function StudyAbroadDirectory() {
 
       {filtered.length > 0 ? (
         <div className="uni-grid">
-          {filtered.map((uni) => (
+          {filtered.map((uni, idx) => (
             <article key={`${uni.country}-${uni.name}`} className="uni-card">
-              <div>
-                <div className="uni-card-top">
-                  <span className="uni-state-badge">
-                    <CountryFlag code={uni.code} />
-                    <span>{uni.country}</span>
-                  </span>
-                </div>
-                <h3>{uni.name}</h3>
-                <p className="uni-city">{uni.city}</p>
-                <p className="uni-courses-desc">{uni.courses}</p>
-                <div className="uni-program-tags">
-                  {uni.programs.map((prog) => (
-                    <span key={prog} className="uni-program-tag">
-                      {prog}
-                    </span>
-                  ))}
-                </div>
+              <div className="uni-card-media">
+                <img
+                  src={uni.image || `/images/universities/uni-${(idx % 5) + 1}.jpg`}
+                  alt={`${uni.name} campus`}
+                  loading="lazy"
+                />
               </div>
-              <div className="uni-card-footer">
-                <span className="uni-mode">International Degree</span>
-                <a href="/contact-us" className="uni-apply-btn">
-                  Free Counselling &rarr;
-                </a>
+              <div className="uni-card-body">
+                <div>
+                  <div className="uni-card-top">
+                    <span className="uni-state-badge">
+                      <CountryFlag code={uni.code} />
+                      <span>{uni.country}</span>
+                    </span>
+                  </div>
+                  <h3>{uni.name}</h3>
+                  <p className="uni-city">{uni.city}</p>
+                  <p className="uni-courses-desc">{uni.courses}</p>
+                  <div className="uni-program-tags">
+                    {uni.programs.map((prog) => (
+                      <span key={prog} className="uni-program-tag">
+                        {prog}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+                <div className="uni-card-footer">
+                  <span className="uni-mode">International Degree</span>
+                  <a href="/contact-us" className="uni-apply-btn">
+                    Free Counselling &rarr;
+                  </a>
+                </div>
               </div>
             </article>
           ))}

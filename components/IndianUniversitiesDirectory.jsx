@@ -109,29 +109,38 @@ export default function IndianUniversitiesDirectory() {
 
       {filtered.length > 0 ? (
         <div className="uni-grid">
-          {filtered.map((uni) => (
+          {filtered.map((uni, idx) => (
             <article key={`${uni.state}-${uni.name}`} className="uni-card">
-              <div>
-                <div className="uni-card-top">
-                  <span className="uni-state-badge">{uni.state}</span>
-                  <span className="uni-accred-badge">{uni.accreditation}</span>
-                </div>
-                <h3>{uni.name}</h3>
-                <p className="uni-city">{uni.city}</p>
-                <p className="uni-courses-desc">{uni.courses}</p>
-                <div className="uni-program-tags">
-                  {uni.programs.map((prog) => (
-                    <span key={prog} className="uni-program-tag">
-                      {prog}
-                    </span>
-                  ))}
-                </div>
+              <div className="uni-card-media">
+                <img
+                  src={uni.image || `/images/universities/uni-${(idx % 5) + 1}.jpg`}
+                  alt={`${uni.name} campus`}
+                  loading="lazy"
+                />
               </div>
-              <div className="uni-card-footer">
-                <span className="uni-mode">{uni.mode}</span>
-                <a href="/contact-us" className="uni-apply-btn">
-                  Enquire Now &rarr;
-                </a>
+              <div className="uni-card-body">
+                <div>
+                  <div className="uni-card-top">
+                    <span className="uni-state-badge">{uni.state}</span>
+                    <span className="uni-accred-badge">{uni.accreditation}</span>
+                  </div>
+                  <h3>{uni.name}</h3>
+                  <p className="uni-city">{uni.city}</p>
+                  <p className="uni-courses-desc">{uni.courses}</p>
+                  <div className="uni-program-tags">
+                    {uni.programs.map((prog) => (
+                      <span key={prog} className="uni-program-tag">
+                        {prog}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+                <div className="uni-card-footer">
+                  <span className="uni-mode">{uni.mode}</span>
+                  <a href="/contact-us" className="uni-apply-btn">
+                    Enquire Now &rarr;
+                  </a>
+                </div>
               </div>
             </article>
           ))}
