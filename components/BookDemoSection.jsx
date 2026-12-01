@@ -571,6 +571,11 @@ export default function BookDemoSection() {
             ) : (
               /* Active Registration Form */
               <>
+                <div className={styles.formHeader}>
+                  <h3>Reserve Your Free Demo</h3>
+                  <p>Fill in your details to lock your seat</p>
+                </div>
+
                 {/* Live Selection Summary Bar */}
                 <div className={styles.summaryBar}>
                   <span className={styles.summaryDot} />
