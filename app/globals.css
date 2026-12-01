@@ -1210,9 +1210,10 @@ button.student-project-video-action{cursor:pointer}
   color: #ffffff;
 }
 
-.site-nav .site-flag-svg {
-  width: 30px;
-  height: 20px;
+.site-nav .site-flag-svg,
+.site-nav .site-state-svg {
+  width: 32px;
+  height: 22px;
   border-radius: 4px;
   object-fit: cover;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.18);
@@ -1225,9 +1226,10 @@ button.student-project-video-action{cursor:pointer}
   gap: 12px;
 }
 
-.site-nav .site-abroad-head-with-flag .site-flag-svg {
-  width: 36px;
-  height: 24px;
+.site-nav .site-abroad-head-with-flag .site-flag-svg,
+.site-nav .site-abroad-head-with-flag .site-state-svg {
+  width: 38px;
+  height: 26px;
 }
 
 .site-nav .site-abroad-copy {

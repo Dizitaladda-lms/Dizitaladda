@@ -2,6 +2,7 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
+import StateIdentityIcon from "./StateIdentityIcon";
 
 // Keep course names and routes together here so the mega menu stays easy to update.
 const courseGroups = [
@@ -717,7 +718,7 @@ export default function PublicNavbar() {
                         }
                       }}
                     >
-                      <span className="site-abroad-code">{item.code}</span>
+                      <StateIdentityIcon code={item.code} />
                       <span className="site-abroad-copy">
                         <strong>{item.state}</strong>
                         <small>{item.subtitle}</small>
@@ -726,9 +727,12 @@ export default function PublicNavbar() {
                   ))}
                 </div>
                 <div className="site-abroad-panel" role="tabpanel">
-                  <div className="site-abroad-panel-head">
-                    <h3>{indianUniversityStates[selectedState].state} — Partner Universities</h3>
-                    <p>Top tie-up colleges offering Graduation &amp; Post Graduation</p>
+                  <div className="site-abroad-panel-head site-abroad-head-with-flag">
+                    <StateIdentityIcon code={indianUniversityStates[selectedState].code} />
+                    <div>
+                      <h3>{indianUniversityStates[selectedState].state} — Partner Universities</h3>
+                      <p>Top tie-up colleges offering Graduation &amp; Post Graduation</p>
+                    </div>
                   </div>
                   <div className="site-abroad-uni-list">
                     {indianUniversityStates[selectedState].universities.map((uni) => (
