@@ -1,17 +1,50 @@
 import styles from "./SalaryComparison.module.css";
 
+const salaryRows = [
+  {
+    level: "Intern",
+    role: "Digital Marketing & AI Intern",
+    packageStr: "INR 1,80,000 – 2,40,000",
+  },
+  {
+    level: "Fresher",
+    role: "Junior Digital Marketing / AI Executive",
+    packageStr: "INR 3,60,000 – 5,50,000",
+  },
+  {
+    level: "1 Year Experience",
+    role: "Digital Marketing & Performance Specialist",
+    packageStr: "INR 5,00,000 – 7,50,000",
+  },
+  {
+    level: "3 Year Experience",
+    role: "Digital Marketing & Growth Manager",
+    packageStr: "INR 8,00,000 – 12,00,000",
+  },
+  {
+    level: "5+ Year Experience",
+    role: "Senior Growth Lead / Data & AI Strategist",
+    packageStr: "INR 12,00,000 – 18,00,000",
+  },
+  {
+    level: "10 Year Experience",
+    role: "Digital Marketing Director / Head of Growth",
+    packageStr: "INR 18,00,000 – 30,00,000",
+  },
+];
+
 const jobRoles = [
-  "Digital Marketing Executive",
-  "SEO Executive",
-  "Social Media Executive",
-  "PPC / Performance Marketing Executive",
-  "Content Marketing Executive",
+  "Performance Marketing Specialist",
+  "SEO & Growth Strategist",
+  "AI & Data Analytics Executive",
+  "Social Media & Brand Manager",
+  "Cyber Security Analyst",
 ];
 
 export default function SalaryComparison() {
   return (
     <section
-      className={`career-outcome dark-theme ${styles.section}`}
+      className={styles.section}
       aria-labelledby="salary-comparison-title"
     >
       <div className={styles.inner}>
@@ -20,52 +53,26 @@ export default function SalaryComparison() {
           See How Digital Skills Can Expand Your Career Options
         </h2>
         <p className={styles.description}>
-          Compare entry-level market averages for a general marketing role and
-          a digital marketing role.
+          Explore realistic yearly package growth across experience levels in Digital Marketing, AI, Data Science &amp; Cyber Security.
         </p>
 
         <div className={styles.tableScroll}>
           <table className={styles.table}>
             <thead>
               <tr>
-                <th scope="col">Course</th>
-                <th scope="col">Before digital specialization</th>
-                <th scope="col">After building digital marketing skills</th>
-                <th scope="col">Reported average difference</th>
+                <th scope="col">Experience Level</th>
+                <th scope="col">Job Role</th>
+                <th scope="col">Yearly Package</th>
               </tr>
             </thead>
             <tbody>
-              <tr>
-                <th scope="row">Digital Marketing Course</th>
-                <td>
-                  <strong>Marketing Executive</strong>
-                  <span>₹2.51 LPA</span>
-                  <small>₹2,50,697/year · under 1 year experience · 174 profiles</small>
-                  <a
-                    href="https://www.payscale.com/research/IN/Job=Marketing_Executive/Salary"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    PayScale source
-                  </a>
-                </td>
-                <td>
-                  <strong>Digital Marketing Specialist</strong>
-                  <span>₹2.83 LPA</span>
-                  <small>₹2,82,531/year · under 1 year experience · 29 profiles</small>
-                  <a
-                    href="https://www.payscale.com/research/IN/Job=Digital_Marketing_Specialist/Salary"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    PayScale source
-                  </a>
-                </td>
-                <td className={styles.difference}>
-                  <strong>+₹31,834/year</strong>
-                  <span>about 13%</span>
-                </td>
-              </tr>
+              {salaryRows.map((row) => (
+                <tr key={row.level}>
+                  <td className={styles.levelCell}>{row.level}</td>
+                  <td className={styles.roleCell}>{row.role}</td>
+                  <td className={styles.packageCell}>{row.packageStr}</td>
+                </tr>
+              ))}
             </tbody>
           </table>
         </div>
@@ -73,10 +80,11 @@ export default function SalaryComparison() {
         <div className={styles.jobs}>
           <h3>Roles you can target with relevant skills and a portfolio</h3>
           <ul>
-            {jobRoles.map((role) => <li key={role}>{role}</li>)}
+            {jobRoles.map((role) => (
+              <li key={role}>{role}</li>
+            ))}
           </ul>
         </div>
-
       </div>
     </section>
   );

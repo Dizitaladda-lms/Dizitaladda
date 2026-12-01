@@ -19,6 +19,16 @@ const trustMarks = [
     image: "https://www.technomainsaltlake.ticollege.ac.in/images/aicte.png",
     href: "https://www.aicte-india.org/",
   },
+  {
+    name: "Google Partner",
+    image: "/assets/img/trusted-by/google-partner-badge.png",
+    href: "https://www.google.com/partners/",
+  },
+  {
+    name: "Meta Business Partner",
+    image: "/assets/img/trusted-by/meta-partner.svg",
+    href: "https://www.facebook.com/business/partner-directory",
+  },
 ];
 
 export default function HeroTrustStrip() {

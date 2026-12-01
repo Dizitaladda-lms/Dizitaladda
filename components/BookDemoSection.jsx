@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect, useCallback } from "react";
 import styles from "./BookDemoSection.module.css";
 
 const MONTH_NAMES = [
@@ -55,6 +55,25 @@ export default function BookDemoSection() {
   const [submitting, setSubmitting] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
   const [bookedReceipt, setBookedReceipt] = useState(null);
+  const [seatsLeft, setSeatsLeft] = useState(12);
+  const [batchNumber, setBatchNumber] = useState(1);
+
+  const decrementSeat = useCallback(() => {
+    setSeatsLeft((prev) => {
+      if (prev <= 1) {
+        setBatchNumber((b) => b + 1);
+        return 12;
+      }
+      return prev - 1;
+    });
+  }, []);
+
+  useEffect(() => {
+    const timer = window.setInterval(() => {
+      decrementSeat();
+    }, 4000);
+    return () => window.clearInterval(timer);
+  }, [decrementSeat]);
 
   // Month navigation
   const handlePrevMonth = () => {
@@ -183,6 +202,7 @@ export default function BookDemoSection() {
       });
 
       if (res.ok) {
+        decrementSeat();
         setBookedReceipt({
           name: formData.name.trim(),
           phone: `+91 ${cleanPhone}`,
@@ -232,6 +252,35 @@ export default function BookDemoSection() {
   return (
     <section className={styles.sectionWrap} id="bookDemo">
       <div className={styles.container}>
+        {/* 12-Student Looping Batch Seat Tracker */}
+        <div className={styles.batchTrackerBar} aria-live="polite">
+          <div className={styles.batchTrackerLeft}>
+            <span className={styles.batchLiveBadge}>
+              <span className={styles.batchLiveDot} />
+              BATCH #{batchNumber} LIVE
+            </span>
+            <p className={styles.batchTrackerText}>
+              1 Batch = <strong>12 Students Only</strong> &bull;{" "}
+              <span>{12 - seatsLeft} Enrolled</span>
+            </p>
+          </div>
+          <div className={styles.batchSeatsDots} aria-hidden="true">
+            {Array.from({ length: 12 }).map((_, i) => {
+              const isFilled = i < 12 - seatsLeft;
+              return (
+                <span
+                  key={i}
+                  className={`${styles.batchSeatDot} ${isFilled ? styles.batchSeatFilled : styles.batchSeatOpen}`}
+                />
+              );
+            })}
+          </div>
+          <div className={styles.batchSeatsCounter}>
+            <strong>{seatsLeft}</strong>
+            <span>/ 12 Seats Left</span>
+          </div>
+        </div>
+
         <div className={styles.calCard}>
           {/* ================================================================
               COLUMN 1: SESSION OVERVIEW & MODE SWITCHER (LEFT PANEL)
