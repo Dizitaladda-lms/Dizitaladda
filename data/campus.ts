@@ -125,7 +125,7 @@ export const campusData: CampusSectionData = {
     {
       id: "classroom",
       caption: "Smart classroom",
-      image: "/images/campus/classromm photo.jpeg",
+      image: "/images/campus/classroom.jpeg",
       alt: "DizitalAdda smart classroom with students and learning equipment",
       span: "hero", // 2x2 grid cell on desktop
     },
