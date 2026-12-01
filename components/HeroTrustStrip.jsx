@@ -21,7 +21,7 @@ const trustMarks = [
   },
   {
     name: "Google Partner",
-    image: "/assets/img/trusted-by/google-partner-badge.png",
+    image: "/assets/img/trusted-by/google-partner.svg",
     href: "https://www.google.com/partners/",
   },
   {

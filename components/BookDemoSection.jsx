@@ -60,20 +60,35 @@ export default function BookDemoSection() {
 
   const decrementSeat = useCallback(() => {
     setSeatsLeft((prev) => {
+      const nextSeats = prev <= 1 ? 12 : prev - 1;
+      const nextBatch = prev <= 1 ? batchNumber + 1 : batchNumber;
       if (prev <= 1) {
-        setBatchNumber((b) => b + 1);
-        return 12;
+        setBatchNumber(nextBatch);
       }
-      return prev - 1;
+      try {
+        localStorage.setItem(
+          "dz_demo_batch_state",
+          JSON.stringify({ seatsLeft: nextSeats, batchNumber: nextBatch })
+        );
+      } catch {}
+      return nextSeats;
     });
-  }, []);
+  }, [batchNumber]);
 
   useEffect(() => {
-    const timer = window.setInterval(() => {
-      decrementSeat();
-    }, 4000);
-    return () => window.clearInterval(timer);
-  }, [decrementSeat]);
+    try {
+      const saved = localStorage.getItem("dz_demo_batch_state");
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (parsed.seatsLeft >= 1 && parsed.seatsLeft <= 12) {
+          setSeatsLeft(parsed.seatsLeft);
+        }
+        if (parsed.batchNumber >= 1) {
+          setBatchNumber(parsed.batchNumber);
+        }
+      }
+    } catch {}
+  }, []);
 
   // Month navigation
   const handlePrevMonth = () => {
@@ -491,7 +506,7 @@ export default function BookDemoSection() {
           {/* ================================================================
               COLUMN 3: STUDENT REGISTRATION FORM & CONFIRMATION (RIGHT PANEL)
              ================================================================ */}
-          <div className={styles.column}>
+          <div className={`${styles.column} ${styles.formColumn}`}>
             {bookedReceipt ? (
               /* Instant Confirmation Receipt Card */
               <div className={styles.receiptWrap}>
