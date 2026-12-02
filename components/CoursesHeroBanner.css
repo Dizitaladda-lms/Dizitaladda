@@ -2,7 +2,7 @@
   width: 100%;
   margin-top: -86px;
   padding: 122px 20px 52px;
-  background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 55%, #2563eb 100%);
+  background: linear-gradient(135deg, #3b0764 0%, #6d28d9 52%, #9333ea 100%);
   color: #ffffff;
   font-family: var(--font-plus-jakarta-sans), "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 }
@@ -53,11 +53,11 @@
 }
 
 .courses-hero-accent {
-  background: linear-gradient(90deg, #93c5fd 0%, #e0f2fe 100%);
+  background: linear-gradient(90deg, #e9d5ff 0%, #fbcfe8 100%);
   background-clip: text;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
-  color: #93c5fd;
+  color: #e9d5ff;
 }
 
 .courses-hero-subtitle {
@@ -65,7 +65,7 @@
   max-width: 500px;
   font-size: 16px;
   line-height: 1.6;
-  color: #dbeafe;
+  color: #f3e8ff;
   font-weight: 500;
 }
 
@@ -110,12 +110,12 @@
 
 .courses-hero-btn-solid {
   background: #ffffff;
-  color: #1d4ed8;
+  color: #6d28d9;
   box-shadow: 0 8px 20px rgba(15, 23, 42, 0.22);
 }
 
 .courses-hero-btn-solid:hover {
-  background: #eff6ff;
+  background: #faf5ff;
   transform: translateY(-1px);
   box-shadow: 0 10px 26px rgba(15, 23, 42, 0.3);
 }
@@ -124,7 +124,7 @@
   margin: 0 0 10px;
   font-size: 13px;
   font-weight: 600;
-  color: #bfdbfe;
+  color: #e9d5ff;
 }
 
 .courses-hero-partner-logos {
@@ -189,7 +189,7 @@
   font-size: 22px;
   font-weight: 800;
   font-style: normal;
-  color: #1d4ed8;
+  color: #6d28d9;
   line-height: 1.1;
   letter-spacing: -0.02em;
 }
