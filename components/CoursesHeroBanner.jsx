@@ -84,8 +84,9 @@ export default function CoursesHeroBanner() {
         <div className="courses-hero-grid">
           {statCards.map((card) => (
             <div key={card.label} className="courses-hero-stat-card">
-              <img src={card.image} alt={card.alt} loading="eager" />
-              <div className="courses-hero-stat-overlay" />
+              <div className="courses-hero-stat-img-wrap">
+                <img src={card.image} alt={card.alt} loading="eager" />
+              </div>
               <div className="courses-hero-stat-copy">
                 <strong>{card.stat}</strong>
                 <span>{card.label}</span>
