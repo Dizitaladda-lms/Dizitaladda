@@ -6,7 +6,7 @@ import "./Hero.css";
 const heroCategoryPills = [
   {
     label: "Marketing",
-    href: "/courses/digital-marketing-for-professional",
+    href: "/courses?category=digital-marketing",
     icon: (
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
         <path d="M4 14.5 19 5l-5.5 15-2.3-6.2L4 14.5Z" />
@@ -16,7 +16,7 @@ const heroCategoryPills = [
   },
   {
     label: "Data Analytics",
-    href: "/courses/diploma-in-data-analytics-and-ai",
+    href: "/courses?category=ai-data-science",
     icon: (
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
         <path d="M4 19V5M4 19h16" />
@@ -30,7 +30,7 @@ const heroCategoryPills = [
   },
   {
     label: "Data Science",
-    href: "/courses/diploma-in-data-science-and-ai",
+    href: "/courses?category=ai-data-science",
     icon: (
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
         <path d="M9 3v5l-4.5 9A2 2 0 0 0 6.3 20h11.4a2 2 0 0 0 1.8-3L15 8V3H9Z" />
@@ -40,7 +40,7 @@ const heroCategoryPills = [
   },
   {
     label: "CS & EH",
-    href: "/courses/foundation-in-cyber-security-and-ethical-hacking",
+    href: "/courses?category=cyber-security",
     icon: (
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
         <path d="M12 3 19 6v5c0 4.5-2.8 7.8-7 10-4.2-2.2-7-5.5-7-10V6l7-3Z" />
@@ -50,7 +50,7 @@ const heroCategoryPills = [
   },
   {
     label: "AI ML",
-    href: "/courses/diploma-in-machine-learning-and-ai",
+    href: "/courses?category=ai-data-science",
     icon: (
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
         <path d="M5 4h14v16H5z" />
