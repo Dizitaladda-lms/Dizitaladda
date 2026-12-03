@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import "./PlacedLearnersSection.css";
 
 const placedStudents = [
@@ -10,6 +10,7 @@ const placedStudents = [
     beforeRole: "B.Com Graduate",
     afterRole: "Performance Marketer",
     company: "Dentsu India",
+    highlight: "Placed within 1 month of entering the placement pool",
     linkedin: "https://www.linkedin.com/in/abhinav-sharma-digital-marketing/",
     category: "Real Outcomes",
   },
@@ -19,6 +20,7 @@ const placedStudents = [
     beforeRole: "College Student",
     afterRole: "SEO & Google Ads Specialist",
     company: "Schbang",
+    highlight: "Had 2 offers, chose Schbang for agency exposure",
     linkedin: "https://www.linkedin.com/in/shiv-kalra-seo/",
     category: "Fast Hires",
   },
@@ -28,6 +30,7 @@ const placedStudents = [
     beforeRole: "Operations Executive",
     afterRole: "Digital Marketing Manager",
     company: "Publicis Media",
+    highlight: "Chose a full-time offer with 65% salary hike",
     linkedin: "https://www.linkedin.com/in/tulika-biswas-marketing/",
     category: "Multiple Offers",
   },
@@ -37,6 +40,7 @@ const placedStudents = [
     beforeRole: "Fresher",
     afterRole: "Paid Media Strategist",
     company: "GroupM",
+    highlight: "Placed within 1 month of completing live projects",
     linkedin: "https://www.linkedin.com/in/harvinder-singh-ppc/",
     category: "Real Outcomes",
   },
@@ -46,6 +50,7 @@ const placedStudents = [
     beforeRole: "Graphic Designer",
     afterRole: "AI & Growth Marketer",
     company: "Webchutney",
+    highlight: "Transitioned from design to full-stack growth marketing",
     linkedin: "https://www.linkedin.com/in/harsh-kanojia-growth/",
     category: "Fast Hires",
   },
@@ -55,6 +60,7 @@ const placedStudents = [
     beforeRole: "Content Writer",
     afterRole: "Social Media Lead",
     company: "Ogilvy",
+    highlight: "Landed global brand campaign role within 3 weeks",
     linkedin: "https://www.linkedin.com/in/neha-singh-social/",
     category: "Global Leap",
   },
@@ -64,6 +70,7 @@ const placedStudents = [
     beforeRole: "BBA Graduate",
     afterRole: "Marketing Associate",
     company: "iProspect",
+    highlight: "Cracked 3 agency interviews right after graduation",
     linkedin: "https://www.linkedin.com/in/kavya-negi-digital/",
     category: "Multiple Offers",
   },
@@ -73,6 +80,7 @@ const placedStudents = [
     beforeRole: "Fresher",
     afterRole: "Technical SEO Analyst",
     company: "Razorpay",
+    highlight: "Placed in fintech growth team from first interview",
     linkedin: "https://www.linkedin.com/in/harshita-yadav-seo/",
     category: "Global Leap",
   },
@@ -82,6 +90,7 @@ const tabs = ["Real Outcomes", "Fast Hires", "Multiple Offers", "Global Leap"];
 
 export default function PlacedLearnersSection() {
   const [activeTab, setActiveTab] = useState("Real Outcomes");
+  const [isPaused, setIsPaused] = useState(false);
   const trackRef = useRef(null);
 
   const filteredStudents =
@@ -97,11 +106,21 @@ export default function PlacedLearnersSection() {
           ...placedStudents.filter((s) => !filteredStudents.includes(s)).slice(0, 4 - filteredStudents.length),
         ];
 
-  const scrollTrack = (direction) => {
-    if (!trackRef.current) return;
-    const step = Math.max(trackRef.current.clientWidth * 0.75, 280);
-    trackRef.current.scrollBy({ left: direction * step, behavior: "smooth" });
-  };
+  useEffect(() => {
+    if (isPaused) return;
+    const timer = setInterval(() => {
+      const track = trackRef.current;
+      if (!track) return;
+      if (track.scrollLeft + track.clientWidth >= track.scrollWidth - 8) {
+        track.scrollTo({ left: 0, behavior: "smooth" });
+        return;
+      }
+      const firstCard = track.querySelector(".placed-student-card");
+      const step = firstCard ? firstCard.offsetWidth + 18 : 300;
+      track.scrollBy({ left: step, behavior: "smooth" });
+    }, 3000);
+    return () => clearInterval(timer);
+  }, [isPaused, activeTab]);
 
   return (
     <section className="placed-learners-section" aria-label="Placed Digital Marketing Learners">
@@ -130,18 +149,13 @@ export default function PlacedLearnersSection() {
         </div>
       </div>
 
-      <div className="placed-learners-board">
-        <button
-          type="button"
-          className="placed-carousel-btn placed-carousel-prev"
-          onClick={() => scrollTrack(-1)}
-          aria-label="Previous placed students"
-        >
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-            <path d="M15 18l-6-6 6-6" />
-          </svg>
-        </button>
-
+      <div
+        className="placed-learners-board"
+        onMouseEnter={() => setIsPaused(true)}
+        onMouseLeave={() => setIsPaused(false)}
+        onFocusCapture={() => setIsPaused(true)}
+        onBlurCapture={() => setIsPaused(false)}
+      >
         <div ref={trackRef} className="placed-learners-grid">
           {visibleStudents.map((student) => (
             <article key={student.name} className="placed-student-card">
@@ -171,7 +185,7 @@ export default function PlacedLearnersSection() {
                   <span className="placed-role-before">{student.beforeRole}</span>
                   <span className="placed-role-arrow" aria-hidden="true">
                     <svg viewBox="0 0 24 24" fill="currentColor">
-                      <path d="M4 11h11.17l-4.88-4.88L11.71 4.7 19 12l-7.29 7.3-1.42-1.42L15.17 13H4v-2Z" />
+                      <path d="M5.59 7.41 10.18 12l-4.59 4.59L7 18l6-6-6-6-1.41 1.41Zm6 0L16.18 12l-4.59 4.59L13 18l6-6-6-6-1.41 1.41Z" />
                     </svg>
                   </span>
                   <div className="placed-role-after">
@@ -179,21 +193,14 @@ export default function PlacedLearnersSection() {
                     <small>{student.company}</small>
                   </div>
                 </div>
+
+                <div className="placed-student-highlight">
+                  {student.highlight}
+                </div>
               </div>
             </article>
           ))}
         </div>
-
-        <button
-          type="button"
-          className="placed-carousel-btn placed-carousel-next"
-          onClick={() => scrollTrack(1)}
-          aria-label="Next placed students"
-        >
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-            <path d="M9 18l6-6-6-6" />
-          </svg>
-        </button>
       </div>
     </section>
   );
