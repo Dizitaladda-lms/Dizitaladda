@@ -138,19 +138,23 @@
   height: 17px;
 }
 
-/* Right Column Stacked Cards */
+/* Right Column Sticky Stacking Cards */
 .courses-showcase-list {
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  gap: 32px;
+  padding-bottom: 48px;
 }
 
 .courses-workflow-card {
+  position: sticky;
+  top: calc(104px + min(var(--card-index, 0), 4) * 12px);
+  z-index: calc(2 + var(--card-index, 0));
   background: #ffffff;
   border: 1px solid #e9d5ff;
   border-radius: 22px;
   padding: 24px 26px;
-  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.05);
+  box-shadow: 0 -8px 24px rgba(15, 23, 42, 0.06), 0 14px 34px rgba(15, 23, 42, 0.08);
   transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
 }
 

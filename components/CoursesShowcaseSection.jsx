@@ -436,8 +436,12 @@ export default function CoursesShowcaseSection() {
 
         {/* Right Stacked Course Cards */}
         <div className="courses-showcase-list">
-          {filteredCourses.map((course) => (
-            <article key={course.id} className="courses-workflow-card">
+          {filteredCourses.map((course, idx) => (
+            <article
+              key={course.id}
+              className="courses-workflow-card"
+              style={{ "--card-index": idx }}
+            >
               <div className="courses-workflow-card-top">
                 <span className="courses-workflow-badge">
                   {course.categoryLabel} &bull; {course.duration}
