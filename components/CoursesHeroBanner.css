@@ -11,7 +11,7 @@
   max-width: 1360px;
   margin: 0 auto;
   display: grid;
-  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.14fr);
   align-items: center;
   gap: clamp(28px, 4vw, 56px);
 }
@@ -148,24 +148,24 @@
 .courses-hero-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 18px;
+  gap: 20px;
 }
 
 .courses-hero-stat-card {
-  display: flex;
-  flex-direction: column;
-  height: 245px;
+  position: relative;
+  height: 280px;
   border-radius: 16px;
   overflow: hidden;
   border: 2px solid rgba(255, 255, 255, 0.9);
   background: #ffffff;
-  box-shadow: none;
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.18);
 }
 
 .courses-hero-stat-img-wrap {
-  flex: 1;
-  min-height: 0;
+  position: absolute;
+  inset: 0;
   width: 100%;
+  height: 100%;
   overflow: hidden;
 }
 
@@ -177,8 +177,16 @@
 }
 
 .courses-hero-stat-copy {
-  padding: 10px 16px 12px;
-  background: #ffffff;
+  position: absolute;
+  inset: auto 0 0 0;
+  z-index: 2;
+  padding: 52px 18px 14px;
+  background: linear-gradient(
+    to top,
+    rgba(255, 255, 255, 0.97) 0%,
+    rgba(255, 255, 255, 0.84) 48%,
+    rgba(255, 255, 255, 0) 100%
+  );
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -186,7 +194,7 @@
 }
 
 .courses-hero-stat-copy strong {
-  font-size: 22px;
+  font-size: 26px;
   font-weight: 800;
   font-style: italic;
   color: #6d28d9;
@@ -195,9 +203,9 @@
 }
 
 .courses-hero-stat-copy span {
-  font-size: 13.5px;
-  font-weight: 600;
-  color: #334155;
+  font-size: 14px;
+  font-weight: 700;
+  color: #1e293b;
 }
 
 @media (max-width: 1023px) {
@@ -212,9 +220,12 @@
     gap: 12px;
   }
   .courses-hero-stat-card {
-    height: 160px;
+    height: 205px;
+  }
+  .courses-hero-stat-copy {
+    padding: 40px 14px 12px;
   }
   .courses-hero-stat-copy strong {
-    font-size: 20px;
+    font-size: 21px;
   }
 }
