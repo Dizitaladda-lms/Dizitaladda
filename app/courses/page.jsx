@@ -14,7 +14,15 @@ export default function CoursesCatalogPage() {
     <>
       <PublicNavbar />
       <CoursesHeroBanner />
-      <main style={{ minHeight: "80vh", padding: "24px 16px 80px", maxWidth: "1280px", margin: "0 auto" }}>
+      <main style={{ minHeight: "80vh", padding: "36px 16px 80px", maxWidth: "1280px", margin: "0 auto" }}>
+        <div style={{ marginBottom: "22px" }}>
+          <h2 style={{ fontSize: "28px", fontWeight: 800, color: "#1e293b", margin: "0 0 6px" }}>
+            Explore Our Courses &amp; Programs
+          </h2>
+          <p style={{ fontSize: "15px", color: "#64748b", margin: 0 }}>
+            Choose a domain to view full curriculum, duration, certifications, and placement support.
+          </p>
+        </div>
         <CourseCategoryFilters />
       </main>
       <Footer />

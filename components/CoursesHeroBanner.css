@@ -177,18 +177,18 @@
 }
 
 .courses-hero-stat-copy {
-  padding: 11px 16px 12px;
+  padding: 10px 16px 12px;
   background: #ffffff;
   display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 10px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
 }
 
 .courses-hero-stat-copy strong {
   font-size: 22px;
   font-weight: 800;
-  font-style: normal;
+  font-style: italic;
   color: #6d28d9;
   line-height: 1.1;
   letter-spacing: -0.02em;

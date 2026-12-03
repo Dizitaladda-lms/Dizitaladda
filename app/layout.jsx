@@ -1,10 +1,11 @@
 import "./globals.css";
-import { Plus_Jakarta_Sans } from "next/font/google";
+import { Raleway } from "next/font/google";
 
-const plusJakartaSans = Plus_Jakarta_Sans({
+const raleway = Raleway({
   subsets: ["latin"],
+  weight: ["400", "500", "600", "700", "800"],
   display: "swap",
-  variable: "--font-plus-jakarta-sans",
+  variable: "--font-raleway",
 });
 
 export const viewport = {
@@ -20,8 +21,8 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={plusJakartaSans.variable}>
-      <body className={`${plusJakartaSans.variable} ${plusJakartaSans.className}`}>{children}</body>
+    <html lang="en" className={raleway.variable}>
+      <body className={`${raleway.variable} ${raleway.className}`}>{children}</body>
     </html>
   );
 }

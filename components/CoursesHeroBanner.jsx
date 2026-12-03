@@ -2,13 +2,13 @@ import "./CoursesHeroBanner.css";
 
 const statCards = [
   {
-    stat: "25000+",
-    label: "Students Trained",
+    stat: "2500+",
+    label: "Learners Placed",
     image: "/assets/img/gallery/dizitaladda-classroom.webp",
     alt: "DizitalAdda students learning in classroom",
   },
   {
-    stat: "94%",
+    stat: "89%",
     label: "Placement Rate",
     image: "/assets/img/gallery/dizitaladda-student.webp",
     alt: "DizitalAdda learner working on live project",
@@ -20,8 +20,8 @@ const statCards = [
     alt: "DizitalAdda mentorship and career growth",
   },
   {
-    stat: "350+",
-    label: "Hiring Partners",
+    stat: "8",
+    label: "Guaranteed Interviews",
     image: "/assets/img/gallery/dizitaladda-morning-batch.webp",
     alt: "DizitalAdda placement batch students",
   },
