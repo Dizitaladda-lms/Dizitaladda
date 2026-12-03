@@ -1,11 +1,18 @@
 import "./globals.css";
-import { Raleway } from "next/font/google";
+import { Bricolage_Grotesque, DM_Sans } from "next/font/google";
 
-const raleway = Raleway({
+const bricolage = Bricolage_Grotesque({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
+  weight: ["600", "700", "800"],
   display: "swap",
-  variable: "--font-raleway",
+  variable: "--font-bricolage",
+});
+
+const dmSans = DM_Sans({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  display: "swap",
+  variable: "--font-dm-sans",
 });
 
 export const viewport = {
@@ -21,8 +28,10 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={raleway.variable}>
-      <body className={`${raleway.variable} ${raleway.className}`}>{children}</body>
+    <html lang="en" className={`${bricolage.variable} ${dmSans.variable}`}>
+      <body className={`${bricolage.variable} ${dmSans.variable} ${dmSans.className}`}>
+        {children}
+      </body>
     </html>
   );
 }

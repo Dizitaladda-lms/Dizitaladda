@@ -2,8 +2,9 @@
   /* ==========================================================================
      BRAND THEME TOKENS
      ========================================================================== */
-  --font-plus-jakarta-sans: var(--font-raleway), "Raleway", sans-serif;
-  --font-primary: var(--font-raleway), "Raleway", sans-serif;
+  --font-heading: var(--font-bricolage), "Bricolage Grotesque", sans-serif;
+  --font-plus-jakarta-sans: var(--font-dm-sans), "DM Sans", sans-serif;
+  --font-primary: var(--font-dm-sans), "DM Sans", sans-serif;
   --color-primary: #7c3aed;
   --color-primary-dark: #6d28d9;
   --color-primary-light: #f5f3ff;
@@ -47,7 +48,23 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
-h1, h2, h3, h4, h5, h6, button, input, select, textarea {
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading) !important;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+}
+
+h1 {
+  font-size: clamp(2.25rem, 4.4vw, 3.75rem);
+  line-height: 1.05;
+}
+
+h2 {
+  font-size: clamp(1.75rem, 3.2vw, 2.75rem);
+  line-height: 1.1;
+}
+
+button, input, select, textarea {
   font-family: var(--font-primary);
 }
 
