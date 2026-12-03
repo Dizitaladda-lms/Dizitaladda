@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import "./PlacedLearnersSection.css";
 
 const placedStudents = [
@@ -82,6 +82,7 @@ const tabs = ["Real Outcomes", "Fast Hires", "Multiple Offers", "Global Leap"];
 
 export default function PlacedLearnersSection() {
   const [activeTab, setActiveTab] = useState("Real Outcomes");
+  const trackRef = useRef(null);
 
   const filteredStudents =
     activeTab === "Real Outcomes"
@@ -95,6 +96,12 @@ export default function PlacedLearnersSection() {
           ...filteredStudents,
           ...placedStudents.filter((s) => !filteredStudents.includes(s)).slice(0, 4 - filteredStudents.length),
         ];
+
+  const scrollTrack = (direction) => {
+    if (!trackRef.current) return;
+    const step = Math.max(trackRef.current.clientWidth * 0.75, 280);
+    trackRef.current.scrollBy({ left: direction * step, behavior: "smooth" });
+  };
 
   return (
     <section className="placed-learners-section" aria-label="Placed Digital Marketing Learners">
@@ -112,7 +119,10 @@ export default function PlacedLearnersSection() {
               role="tab"
               aria-selected={activeTab === tab}
               className={`placed-learners-tab${activeTab === tab ? " is-active" : ""}`}
-              onClick={() => setActiveTab(tab)}
+              onClick={() => {
+                setActiveTab(tab);
+                if (trackRef.current) trackRef.current.scrollTo({ left: 0, behavior: "smooth" });
+              }}
             >
               {tab}
             </button>
@@ -121,7 +131,18 @@ export default function PlacedLearnersSection() {
       </div>
 
       <div className="placed-learners-board">
-        <div className="placed-learners-grid">
+        <button
+          type="button"
+          className="placed-carousel-btn placed-carousel-prev"
+          onClick={() => scrollTrack(-1)}
+          aria-label="Previous placed students"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M15 18l-6-6 6-6" />
+          </svg>
+        </button>
+
+        <div ref={trackRef} className="placed-learners-grid">
           {visibleStudents.map((student) => (
             <article key={student.name} className="placed-student-card">
               <div className="placed-student-photo-wrap">
@@ -162,6 +183,17 @@ export default function PlacedLearnersSection() {
             </article>
           ))}
         </div>
+
+        <button
+          type="button"
+          className="placed-carousel-btn placed-carousel-next"
+          onClick={() => scrollTrack(1)}
+          aria-label="Next placed students"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M9 18l6-6-6-6" />
+          </svg>
+        </button>
       </div>
     </section>
   );
