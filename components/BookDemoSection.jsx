@@ -267,35 +267,6 @@ export default function BookDemoSection() {
   return (
     <section className={styles.sectionWrap} id="bookDemo">
       <div className={styles.container}>
-        {/* 12-Student Looping Batch Seat Tracker */}
-        <div className={styles.batchTrackerBar} aria-live="polite">
-          <div className={styles.batchTrackerLeft}>
-            <span className={styles.batchLiveBadge}>
-              <span className={styles.batchLiveDot} />
-              BATCH #{batchNumber} LIVE
-            </span>
-            <p className={styles.batchTrackerText}>
-              1 Batch = <strong>12 Students Only</strong> &bull;{" "}
-              <span>{12 - seatsLeft} Enrolled</span>
-            </p>
-          </div>
-          <div className={styles.batchSeatsDots} aria-hidden="true">
-            {Array.from({ length: 12 }).map((_, i) => {
-              const isFilled = i < 12 - seatsLeft;
-              return (
-                <span
-                  key={i}
-                  className={`${styles.batchSeatDot} ${isFilled ? styles.batchSeatFilled : styles.batchSeatOpen}`}
-                />
-              );
-            })}
-          </div>
-          <div className={styles.batchSeatsCounter}>
-            <strong>{seatsLeft}</strong>
-            <span>/ 12 Seats Left</span>
-          </div>
-        </div>
-
         <div className={styles.calCard}>
           {/* ================================================================
               COLUMN 1: SESSION OVERVIEW & MODE SWITCHER (LEFT PANEL)
@@ -571,6 +542,13 @@ export default function BookDemoSection() {
             ) : (
               /* Active Registration Form */
               <>
+                <div className={styles.simpleBatchBadge} aria-live="polite">
+                  <span className={styles.simpleBatchDot} />
+                  <span>
+                    Batch #{batchNumber} Live &bull; {seatsLeft}/12 Seats Left
+                  </span>
+                </div>
+
                 <div className={styles.formHeader}>
                   <h3>Reserve Your Free Demo</h3>
                   <p>Fill in your details to lock your seat</p>

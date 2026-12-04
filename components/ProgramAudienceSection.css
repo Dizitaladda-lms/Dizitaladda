@@ -1,0 +1,273 @@
+.audience-section {
+  width: 100%;
+  padding: 64px 24px 72px;
+  background: linear-gradient(135deg, #3b0764 0%, #6d28d9 52%, #9333ea 100%);
+  color: #ffffff;
+}
+
+.audience-inner {
+  max-width: 1560px;
+  margin: 0 auto;
+}
+
+.audience-header {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 38px;
+}
+
+.audience-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 24px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.96);
+  color: #6d28d9;
+  font-size: 13.5px;
+  font-weight: 700;
+  margin-bottom: 18px;
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.14);
+}
+
+.audience-header h2 {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: clamp(28px, 3.4vw, 44px);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+  color: #ffffff;
+}
+
+.audience-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.audience-card {
+  display: flex;
+  flex-direction: column;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  backdrop-filter: blur(12px);
+  overflow: hidden;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.audience-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 18px 38px rgba(15, 23, 42, 0.24);
+}
+
+.audience-photo-wrap {
+  position: relative;
+  width: 100%;
+  height: 225px;
+  overflow: hidden;
+  border-radius: 16px 16px 14px 14px;
+  background: #1e1b4b;
+}
+
+.audience-photo-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+}
+
+.audience-percent-tab {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  padding: 9px 14px 10px;
+  border-bottom-right-radius: 14px;
+  background: linear-gradient(135deg, #7c3aed 0%, #9333ea 100%);
+  color: #ffffff;
+  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.22);
+}
+
+.audience-percent-tab strong {
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 1.05;
+}
+
+.audience-percent-tab span {
+  font-size: 11px;
+  font-style: italic;
+  font-weight: 500;
+  opacity: 0.92;
+}
+
+/* Card 1: Search Bar Overlay */
+.audience-overlay-search {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 12px;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.95);
+  color: #1e293b;
+  font-size: 12px;
+  font-weight: 600;
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.22);
+}
+
+.audience-overlay-search svg {
+  width: 14px;
+  height: 14px;
+  color: #6d28d9;
+  flex-shrink: 0;
+}
+
+/* Card 2: Glass Pills Overlay */
+.audience-overlay-pills {
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: 12px;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+}
+
+.audience-glass-pill {
+  padding: 6px 11px;
+  border-radius: 10px;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #ffffff;
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+.audience-glass-pill-rose {
+  background: rgba(190, 24, 93, 0.78);
+}
+
+.audience-glass-pill-gold {
+  background: rgba(109, 40, 217, 0.85);
+}
+
+/* Card 3: Checklist Overlay */
+.audience-overlay-checklist {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  z-index: 2;
+  list-style: none;
+  margin: 0;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: rgba(15, 23, 42, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  backdrop-filter: blur(8px);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.audience-overlay-checklist li {
+  font-size: 11px;
+  font-weight: 700;
+  color: #f8fafc;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.audience-overlay-checklist li::before {
+  content: "✓";
+  color: #c084fc;
+  font-weight: 800;
+}
+
+/* Card 4: Dual Mini Glass Cards Overlay */
+.audience-overlay-stats {
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: 10px;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.audience-mini-glass {
+  padding: 7px 9px;
+  border-radius: 10px;
+  background: rgba(15, 23, 42, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(8px);
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.audience-mini-glass-accent {
+  background: rgba(109, 40, 217, 0.85);
+}
+
+.audience-mini-glass strong {
+  font-size: 11.5px;
+  font-weight: 800;
+  color: #ffffff;
+}
+
+.audience-mini-glass span {
+  font-size: 10px;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.audience-card-body {
+  padding: 18px 18px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.audience-card-body h3 {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 19px;
+  font-weight: 800;
+  color: #ffffff;
+}
+
+.audience-card-body p {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+@media (max-width: 1024px) {
+  .audience-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .audience-section {
+    padding: 44px 14px 52px;
+  }
+  .audience-grid {
+    grid-template-columns: 1fr;
+  }
+}

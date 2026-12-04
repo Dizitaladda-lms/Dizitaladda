@@ -3,6 +3,7 @@ import PublicNavbar from "../../components/PublicNavbar.jsx";
 import Footer from "../../components/Footer.jsx";
 import CoursesHeroBanner from "../../components/CoursesHeroBanner.jsx";
 import PlacedLearnersSection from "../../components/PlacedLearnersSection.jsx";
+import ProgramAudienceSection from "../../components/ProgramAudienceSection.jsx";
 import CoursesShowcaseSection from "../../components/CoursesShowcaseSection.jsx";
 
 export const metadata = {
@@ -16,6 +17,7 @@ export default function CoursesCatalogPage() {
       <PublicNavbar />
       <CoursesHeroBanner />
       <PlacedLearnersSection />
+      <ProgramAudienceSection />
       <CoursesShowcaseSection />
       <Footer />
     </>
