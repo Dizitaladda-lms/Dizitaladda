@@ -108,6 +108,12 @@ export default function ProgramAudienceSection() {
               <div className="audience-card-body">
                 <h3>{card.title}</h3>
                 <p>{card.description}</p>
+                <a href="#courses-catalog" className="audience-card-link">
+                  <span>This is me</span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <path d="M5 12h14M12 5l7 7-7 7" />
+                  </svg>
+                </a>
               </div>
             </article>
           ))}
