@@ -379,8 +379,11 @@ const categories = [
   { key: "cyber-security", label: "Cyber Security", count: 5 },
 ];
 
+const durations = ["All Durations", "3 Months", "4 Months", "6 Months", "12 Months"];
+
 export default function CoursesShowcaseSection() {
   const [activeCategory, setActiveCategory] = useState("all");
+  const [activeDuration, setActiveDuration] = useState("All Durations");
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
@@ -391,117 +394,210 @@ export default function CoursesShowcaseSection() {
   }, []);
 
   const filteredCourses = useMemo(() => {
-    if (activeCategory === "all") return showcaseCourses;
-    return showcaseCourses.filter((course) => course.category === activeCategory);
-  }, [activeCategory]);
+    return showcaseCourses.filter((course) => {
+      const matchesCat = activeCategory === "all" || course.category === activeCategory;
+      const matchesDur = activeDuration === "All Durations" || course.duration === activeDuration;
+      return matchesCat && matchesDur;
+    });
+  }, [activeCategory, activeDuration]);
 
   return (
     <section className="courses-showcase-section" id="courses-catalog" aria-label="Courses Showcase">
-      <div className="courses-showcase-inner">
-        {/* Sticky Left Column */}
-        <aside className="courses-showcase-sticky">
-          <span className="courses-showcase-eyebrow">WHY AI-FIRST &amp; FULL STACK?</span>
-          <h2 className="courses-showcase-heading">
-            Learn the <span className="courses-showcase-highlight">AI-first courses</span> top companies already expect
-          </h2>
-          <p className="courses-showcase-desc">
-            This is not theory. Every DizitalAdda program is connected to real marketing campaigns, AI workflows, data pipelines, and placement preparation.
-          </p>
+      <div className="courses-showcase-wrap">
+        {/* Top Domain & Duration Strip Above Cards */}
+        <div className="courses-top-strip">
+          <div className="courses-strip-row">
+            <div className="courses-showcase-filters" role="tablist" aria-label="Filter courses by domain">
+              {categories.map((cat) => (
+                <button
+                  key={cat.key}
+                  type="button"
+                  role="tab"
+                  aria-selected={activeCategory === cat.key}
+                  className={`courses-showcase-filter-btn${activeCategory === cat.key ? " is-active" : ""}`}
+                  onClick={() => setActiveCategory(cat.key)}
+                >
+                  <span>{cat.label}</span>
+                  <span className="courses-showcase-filter-count">{cat.count}</span>
+                </button>
+              ))}
+            </div>
 
-          <div className="courses-showcase-filters" role="tablist" aria-label="Filter courses by domain">
-            {categories.map((cat) => (
-              <button
-                key={cat.key}
-                type="button"
-                role="tab"
-                aria-selected={activeCategory === cat.key}
-                className={`courses-showcase-filter-btn${activeCategory === cat.key ? " is-active" : ""}`}
-                onClick={() => setActiveCategory(cat.key)}
-              >
-                <span>{cat.label}</span>
-                <span className="courses-showcase-filter-count">{cat.count}</span>
-              </button>
-            ))}
+            <div className="courses-duration-strip" role="group" aria-label="Filter courses by duration">
+              <span className="courses-duration-label">Duration:</span>
+              {durations.map((dur) => (
+                <button
+                  key={dur}
+                  type="button"
+                  className={`courses-duration-btn${activeDuration === dur ? " is-active" : ""}`}
+                  onClick={() => setActiveDuration(dur)}
+                >
+                  {dur}
+                </button>
+              ))}
+            </div>
           </div>
+        </div>
 
-          <div className="courses-showcase-cta-wrap">
-            <a href="/contact-us" className="courses-showcase-cta">
-              Book Free Demo Class
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <path d="M5 12h14M12 5l7 7-7 7" />
-              </svg>
-            </a>
-          </div>
-        </aside>
-
-        {/* Right Stacked Course Cards */}
-        <div className="courses-showcase-list">
-          {filteredCourses.map((course, idx) => (
-            <article
-              key={course.id}
-              className="courses-workflow-card"
-              style={{ "--card-index": idx }}
-            >
-              <div className="courses-workflow-card-top">
-                <span className="courses-workflow-badge">
-                  {course.categoryLabel} &bull; {course.duration}
-                </span>
-                <span className="courses-workflow-level">{course.level}</span>
+        <div className="courses-showcase-inner">
+          {/* Left Side: Stacked Course Cards */}
+          <div className="courses-showcase-list">
+            {filteredCourses.length === 0 ? (
+              <div className="courses-empty-state">
+                <p>No programs match this duration in the selected domain.</p>
+                <button
+                  type="button"
+                  className="courses-empty-reset"
+                  onClick={() => {
+                    setActiveCategory("all");
+                    setActiveDuration("All Durations");
+                  }}
+                >
+                  Show All Programs
+                </button>
               </div>
+            ) : (
+              filteredCourses.map((course, idx) => (
+                <article
+                  key={course.id}
+                  className="courses-workflow-card"
+                  style={{ "--card-index": idx }}
+                >
+                  <div className="courses-workflow-card-top">
+                    <span className="courses-workflow-badge">
+                      {course.categoryLabel} &bull; {course.duration}
+                    </span>
+                    <span className="courses-workflow-level">{course.level}</span>
+                  </div>
 
-              <div className="courses-workflow-card-grid">
-                <div className="courses-workflow-content">
-                  <h3>{course.title}</h3>
-                  <p className="courses-workflow-desc">{course.description}</p>
+                  <div className="courses-workflow-card-grid">
+                    <div className="courses-workflow-content">
+                      <h3>{course.title}</h3>
+                      <p className="courses-workflow-desc">{course.description}</p>
 
-                  <ul className="courses-workflow-bullets">
-                    {course.bullets.map((item) => (
-                      <li key={item}>
-                        <span className="courses-workflow-check" aria-hidden="true">
-                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                            <path d="m5 12 5 5L20 7" />
+                      <ul className="courses-workflow-bullets">
+                        {course.bullets.map((item) => (
+                          <li key={item}>
+                            <span className="courses-workflow-check" aria-hidden="true">
+                              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                                <path d="m5 12 5 5L20 7" />
+                              </svg>
+                            </span>
+                            <span>{item}</span>
+                          </li>
+                        ))}
+                      </ul>
+
+                      <div className="courses-workflow-tools">
+                        <span className="courses-workflow-meta-label">TOOLS &amp; STACK</span>
+                        <div className="courses-workflow-tool-pills">
+                          {course.tools.map((tool) => (
+                            <span key={tool} className="courses-workflow-tool-pill">
+                              {tool}
+                            </span>
+                          ))}
+                        </div>
+                      </div>
+
+                      <div className="courses-workflow-outcome">
+                        <span className="courses-workflow-meta-label">OUTCOME</span>
+                        <p>{course.outcome}</p>
+                      </div>
+
+                      <div className="courses-workflow-actions">
+                        <Link href={course.detailsLink} className="courses-workflow-link">
+                          Explore Curriculum
+                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                            <path d="M5 12h14M12 5l7 7-7 7" />
                           </svg>
-                        </span>
-                        <span>{item}</span>
-                      </li>
-                    ))}
-                  </ul>
+                        </Link>
+                      </div>
+                    </div>
 
-                  <div className="courses-workflow-tools">
-                    <span className="courses-workflow-meta-label">TOOLS &amp; STACK</span>
-                    <div className="courses-workflow-tool-pills">
-                      {course.tools.map((tool) => (
-                        <span key={tool} className="courses-workflow-tool-pill">
-                          {tool}
-                        </span>
-                      ))}
+                    <div className="courses-workflow-preview">
+                      <div className="courses-workflow-preview-frame">
+                        <span className="courses-workflow-mode-chip">{course.mode}</span>
+                        <img src={course.image} alt={course.title} loading="lazy" />
+                      </div>
                     </div>
                   </div>
+                </article>
+              ))
+            )}
+          </div>
 
-                  <div className="courses-workflow-outcome">
-                    <span className="courses-workflow-meta-label">OUTCOME</span>
-                    <p>{course.outcome}</p>
-                  </div>
+          {/* Right Side: Promo & Mentor Sidebar Cards */}
+          <aside className="courses-promo-sidebar" aria-label="Offers and Mentorship">
+            {/* 1. Free Module Red Card */}
+            <div className="promo-card promo-card-red">
+              <span className="promo-badge promo-badge-red">🎉 FREE OFFER</span>
+              <h3>
+                1 Month
+                <br />
+                Free Module
+              </h3>
+              <p>
+                Get started with our digital marketing course absolutely free for 1 month. No cost. No catch.
+              </p>
+              <a href="/contact-us" className="promo-btn promo-btn-red">
+                Claim Now &rarr;
+              </a>
+            </div>
 
-                  <div className="courses-workflow-actions">
-                    <Link href={course.detailsLink} className="courses-workflow-link">
-                      Explore Curriculum
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                        <path d="M5 12h14M12 5l7 7-7 7" />
-                      </svg>
-                    </Link>
-                  </div>
-                </div>
+            {/* 2. Summer Internship Blue Card */}
+            <div className="promo-card promo-card-blue">
+              <span className="promo-badge promo-badge-blue">☀️ SUMMER INTERN</span>
+              <h3>
+                1–3 Month
+                <br />
+                Internship
+              </h3>
+              <p>
+                Join our certified internship program and gain hands-on experience in digital marketing this summer.
+              </p>
+              <a href="/contact-us" className="promo-btn promo-btn-blue">
+                Apply Now &rarr;
+              </a>
+            </div>
 
-                <div className="courses-workflow-preview">
-                  <div className="courses-workflow-preview-frame">
-                    <span className="courses-workflow-mode-chip">{course.mode}</span>
-                    <img src={course.image} alt={course.title} loading="lazy" />
-                  </div>
-                </div>
+            {/* 3. Weekly Workshop Green Card */}
+            <div className="promo-card promo-card-green">
+              <span className="promo-badge promo-badge-green">📅 WEEKLY WORKSHOP</span>
+              <h3>
+                Every Week
+                <br />
+                Live Sessions
+              </h3>
+              <p>
+                Join our free weekly workshops on trending digital marketing topics. Open to all students and professionals.
+              </p>
+              <a href="/contact-us" className="promo-btn promo-btn-green">
+                Join Now &rarr;
+              </a>
+            </div>
+
+            {/* 4. Why Choose Us Card */}
+            <div className="promo-why-card">
+              <h3>Why Choose Us?</h3>
+              <ul>
+                <li>✅ 100+ Placements in 2024</li>
+                <li>✅ Lifetime Mentorship</li>
+                <li>✅ Updated with Latest Trends</li>
+              </ul>
+            </div>
+
+            {/* 5. Dr. Gulshan Sir Mentor Card */}
+            <div className="promo-mentor-card">
+              <div className="promo-mentor-copy">
+                <h3>Digital Marketing</h3>
+                <p className="promo-mentor-accent">And Artificial Intelligence</p>
+                <p className="promo-mentor-by">By Dr. Gulshan Sir</p>
               </div>
-            </article>
-          ))}
+              <div className="promo-mentor-img-wrap">
+                <img src="/courses/images/trainer/cutouts/gulshan.png" alt="Dr. Gulshan Sir" loading="lazy" />
+              </div>
+            </div>
+          </aside>
         </div>
       </div>
     </section>
