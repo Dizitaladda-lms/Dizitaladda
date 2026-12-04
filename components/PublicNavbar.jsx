@@ -14,8 +14,8 @@ import StateIdentityIcon from "./StateIdentityIcon";
 const courseMenuCategories = [
   {
     id: "digital-marketing",
-    title: "Digital Marketing and Design",
-    description: "Build creative and digital marketing skills.",
+    title: "Digital Marketing",
+    description: "Build performance marketing, SEO, ads & creative skills.",
     icon: "marketing",
     types: {
       degree: {
@@ -79,9 +79,9 @@ const courseMenuCategories = [
     },
   },
   {
-    id: "data-analytics",
-    title: "Data Analytics",
-    description: "Explore business intelligence, SQL, Power BI and data pipelines.",
+    id: "data-science-analytics",
+    title: "Data Science & Analytics",
+    description: "Explore Python, SQL, Power BI, predictive modeling and analytics.",
     icon: "analytics",
     types: {
       degree: {
@@ -110,9 +110,40 @@ const courseMenuCategories = [
     },
   },
   {
-    id: "data-science",
-    title: "Data Science",
-    description: "Master Python, predictive modeling, machine learning and big data.",
+    id: "ai-ml",
+    title: "Artificial Intelligence & ML",
+    description: "Turn deep learning, LLMs and GenAI tools into practical skills.",
+    icon: "data",
+    types: {
+      degree: {
+        label: "Degree Course",
+        groups: [
+          { duration: "3 year graduation", courses: [] },
+          { duration: "2 year post graduation", courses: [] },
+        ],
+      },
+      diploma: {
+        label: "Diploma Course",
+        groups: [{ duration: "12 months", courses: [] }],
+      },
+      certification: {
+        label: "Certification Course",
+        groups: [
+          { duration: "3 months", courses: [] },
+          { duration: "4 months", courses: [] },
+          { duration: "6 months", courses: [] },
+        ],
+      },
+      shortTerm: {
+        label: "Short Term Course",
+        groups: [{ duration: "1 to 2 months", courses: [] }],
+      },
+    },
+  },
+  {
+    id: "website-software-development",
+    title: "Website & Software Development",
+    description: "Build modern websites, full-stack apps and UI/UX experiences.",
     icon: "science",
     types: {
       degree: {
@@ -142,40 +173,9 @@ const courseMenuCategories = [
   },
   {
     id: "cyber-security",
-    title: "Cyber Security and Ethical Hacking",
+    title: "Cyber Security & Ethical Hacking",
     description: "Learn to protect systems, networks, investigate breaches and forensic defense.",
     icon: "security",
-    types: {
-      degree: {
-        label: "Degree Course",
-        groups: [
-          { duration: "3 year graduation", courses: [] },
-          { duration: "2 year post graduation", courses: [] },
-        ],
-      },
-      diploma: {
-        label: "Diploma Course",
-        groups: [{ duration: "12 months", courses: [] }],
-      },
-      certification: {
-        label: "Certification Course",
-        groups: [
-          { duration: "3 months", courses: [] },
-          { duration: "4 months", courses: [] },
-          { duration: "6 months", courses: [] },
-        ],
-      },
-      shortTerm: {
-        label: "Short Term Course",
-        groups: [{ duration: "1 to 2 months", courses: [] }],
-      },
-    },
-  },
-  {
-    id: "ai-ml",
-    title: "Artificial Intelligence and ML",
-    description: "Turn deep learning, LLMs and GenAI tools into practical skills.",
-    icon: "data",
     types: {
       degree: {
         label: "Degree Course",
@@ -1021,15 +1021,15 @@ export default function PublicNavbar() {
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M4 19V5M4 19h16" /><path d="m7 15 3-3 3 2 5-7" /><circle cx="7" cy="15" r="1" /><circle cx="10" cy="12" r="1" /><circle cx="13" cy="14" r="1" /><circle cx="18" cy="7" r="1" /></svg>
             <span>Data Analytics</span>
           </button>
-          <button type="button" onClick={() => { setSelectedDomain(2); setOpenMenu("courses"); }}>
+          <button type="button" onClick={() => { setSelectedDomain(1); setOpenMenu("courses"); }}>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M9 3v5l-4.5 9A2 2 0 0 0 6.3 20h11.4a2 2 0 0 0 1.8-3L15 8V3H9Z" /><path d="M8 14h8" /></svg>
             <span>Data Science</span>
           </button>
-          <button type="button" onClick={() => { setSelectedDomain(3); setOpenMenu("courses"); }}>
+          <button type="button" onClick={() => { setSelectedDomain(4); setOpenMenu("courses"); }}>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 3 19 6v5c0 4.5-2.8 7.8-7 10-4.2-2.2-7-5.5-7-10V6l7-3Z" /><path d="m9 12 2 2 4-4" /></svg>
             <span>CS &amp; EH</span>
           </button>
-          <button type="button" onClick={() => { setSelectedDomain(4); setOpenMenu("courses"); }}>
+          <button type="button" onClick={() => { setSelectedDomain(2); setOpenMenu("courses"); }}>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 4h14v16H5z" /><path d="M8 8h8M8 12h3M14 12h2M8 16h8" /><circle cx="12" cy="12" r="4" /></svg>
             <span>AI ML</span>
           </button>
