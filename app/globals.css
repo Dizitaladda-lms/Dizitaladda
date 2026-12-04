@@ -450,8 +450,22 @@ h6 {
 .site-nav .site-nav-link{font-weight:500!important}
 .site-nav .site-more-trigger{font-weight:500!important;background:transparent!important;border:0!important;box-shadow:none!important}
 .site-nav .site-more-trigger:hover,.site-nav .site-more-trigger:active,.site-nav .site-more-trigger:focus:not(:focus-visible){background:transparent!important;box-shadow:none!important;outline:none!important}
-.site-nav .site-course-term-column .site-course-link{color:#25232a!important;font-weight:650!important}
-.site-nav .site-course-term-column .site-course-link:hover{color:#6a1b9a!important}
+.site-nav .site-course-term-column .site-course-link{color:#25232a!important;font-weight:650!important;justify-content:space-between;border-bottom:1px solid #f1ecf7;border-radius:8px;padding:9px 10px!important;transition:background .16s ease,color .16s ease}
+.site-nav .site-course-term-column .site-course-link:last-child{border-bottom:0}
+.site-nav .site-course-term-column .site-course-link:hover{color:#6a1b9a!important;background:#f5effb}
+.site-nav .site-course-term-column .site-course-arrow{transition:transform .16s ease}
+.site-nav .site-course-term-column .site-course-link:hover .site-course-arrow{transform:translateX(4px)}
+.site-nav .site-course-menu{max-height:calc(100vh - 96px);overflow-y:auto}
+.site-course-type-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 26px}
+.site-course-type-card{background:#fcfbfe;border:1px solid #efe8f6;border-radius:12px;padding:14px 16px}
+.site-course-type-card .site-course-term-heading{margin-bottom:10px;padding-bottom:10px;min-height:46px}
+.site-duration-chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.site-duration-chip{padding:4px 10px;border-radius:9999px;border:1px solid #e2d8ee;background:#ffffff;color:#5b4b6e;font-size:11.5px;font-weight:700;cursor:pointer;transition:all .15s ease}
+.site-duration-chip:hover{border-color:#8b5cf6;color:#6a1b9a;background:#f6f0fc}
+.site-duration-chip.is-active{background:#6a1b9a;border-color:#6a1b9a;color:#ffffff}
+.empty-slot{padding:14px 12px;border:1.5px dashed #d8cce6;border-radius:8px;background:#faf8fc;color:#7b7585;font-size:12.5px;font-weight:600;text-align:center}
+@media(max-width:1180px){.site-course-type-grid{grid-template-columns:1fr}}
+@media(max-width:1023px){.site-course-type-grid{grid-template-columns:1fr;gap:12px}.site-course-type-card{padding:12px}}
 
 /* Secondary category navbar below the main navigation */
 .site-category-nav{

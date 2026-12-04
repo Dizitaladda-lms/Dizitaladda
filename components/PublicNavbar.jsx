@@ -4,76 +4,207 @@ import React, { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import StateIdentityIcon from "./StateIdentityIcon";
 
-// Keep course names and routes together here so the mega menu stays easy to update.
-const courseGroups = [
+/**
+ * HOW TO ADD A NEW COURSE TO THE MEGA MENU:
+ * 1. Find the target category in `courseMenuCategories` below.
+ * 2. Pick the course type (`degree`, `diploma`, `certification`, or `shortTerm`).
+ * 3. Inside `groups`, locate the duration chip you want and add `{ title: "Course Name", href: "/courses/slug" }` (href is optional) to its `courses` array.
+ * 4. Leaving `courses: []` empty automatically renders the `.empty-slot` ("Courses coming soon") placeholder and shows "0 courses".
+ */
+const courseMenuCategories = [
   {
-    title: "Digital Marketing & Design",
+    id: "digital-marketing",
+    title: "Digital Marketing and Design",
     description: "Build creative and digital marketing skills.",
     icon: "marketing",
-    courses: [
-      { title: "Digital Marketing for Beginners", href: "/courses/digital-marketing-for-beginners", terms: ["short"] },
-      { title: "Digital Marketing for Professionals", href: "/courses/digital-marketing-for-professional", terms: ["short"] },
-      { title: "Advanced Digital Marketing", href: "/courses/advanced-digital-marketing-course", terms: ["short", "long"] },
-      { title: "Expert Digital Marketing", href: "/courses/expert-digital-marketing-course", terms: ["long"] },
-      { title: "Graphic Design & Video Editing", href: "/courses/graphic-design-and-professional-video-editing-course", terms: ["short"] },
-      { title: "Graphic Design & Motion Graphics", href: "/courses/graphic-design-and-motion-graphics", terms: ["short"] },
-      { title: "UI/UX Design", href: "/courses/ui-ux-design-course", terms: ["short"] },
-      { title: "Web Development", href: "/courses/web-development-course", terms: ["short", "long"] },
-      { title: "Computer Software & Technology", href: "/courses/diploma-in-computer-software-and-technology", terms: ["long"] },
-    ],
+    types: {
+      degree: {
+        label: "Degree Course",
+        groups: [
+          { duration: "3 year graduation", courses: [] },
+          { duration: "2 year post graduation", courses: [] },
+        ],
+      },
+      diploma: {
+        label: "Diploma Course",
+        groups: [
+          {
+            duration: "12 months",
+            courses: [
+              { title: "Advanced Digital Marketing", href: "/courses/advanced-digital-marketing-course" },
+              { title: "Expert Digital Marketing", href: "/courses/expert-digital-marketing-course" },
+              { title: "Web Development", href: "/courses/web-development-course" },
+              { title: "Computer Software & Technology", href: "/courses/diploma-in-computer-software-and-technology" },
+            ],
+          },
+        ],
+      },
+      certification: {
+        label: "Certification Course",
+        defaultGroupIndex: 2,
+        groups: [
+          { duration: "3 months", courses: [] },
+          { duration: "4 months", courses: [] },
+          {
+            duration: "6 months",
+            courses: [
+              { title: "Digital Marketing for Beginners", href: "/courses/digital-marketing-for-beginners" },
+              { title: "Digital Marketing for Professionals", href: "/courses/digital-marketing-for-professional" },
+              { title: "Advanced Digital Marketing", href: "/courses/advanced-digital-marketing-course" },
+              { title: "Graphic Design & Video Editing", href: "/courses/graphic-design-and-professional-video-editing-course" },
+              { title: "Graphic Design & Motion Graphics", href: "/courses/graphic-design-and-motion-graphics" },
+              { title: "UI/UX Design", href: "/courses/ui-ux-design-course" },
+              { title: "Web Development", href: "/courses/web-development-course" },
+            ],
+          },
+        ],
+      },
+      shortTerm: {
+        label: "Short Term Course",
+        groups: [
+          {
+            duration: "1 to 2 months",
+            courses: [
+              { title: "Mastering WordPress & Blogging", href: "https://digiwarms.com/digital.php", external: true },
+              { title: "Affiliate Marketing Workshop", href: "https://digiwarms.com/digital.php", external: true },
+              { title: "Graphic Design Essentials", href: "https://digiwarms.com/digital.php", external: true },
+              { title: "Inorganic Sales Funnel Mastery", href: "https://digiwarms.com/digital.php", external: true },
+              { title: "Organic Sales Funnel Mastery", href: "https://digiwarms.com/digital.php", external: true },
+              { title: "E-Commerce Success Blueprint", href: "https://digiwarms.com/digital.php", external: true },
+              { title: "Digital Entrepreneurship Masterclass", href: "https://digiwarms.com/digital.php", external: true },
+            ],
+          },
+        ],
+      },
+    },
   },
   {
+    id: "data-analytics",
     title: "Data Analytics",
     description: "Explore business intelligence, SQL, Power BI and data pipelines.",
     icon: "analytics",
-    courses: [
-      { title: "Diploma in Data Analytics & AI", href: "/courses/diploma-in-data-analytics-and-ai", terms: ["long"] },
-      { title: "Advanced Data Analytics & AI", href: "/courses/advanced-certification-in-data-analytics-and-ai", terms: ["short"] },
-      { title: "Certification in Data Analytics & AI", href: "/courses/certification-in-data-analytics-and-ai", terms: ["short"] },
-      { title: "Data Science & Analytics", href: "/courses/data-science-analytics", terms: ["short"] },
-    ],
+    types: {
+      degree: {
+        label: "Degree Course",
+        groups: [
+          { duration: "3 year graduation", courses: [] },
+          { duration: "2 year post graduation", courses: [] },
+        ],
+      },
+      diploma: {
+        label: "Diploma Course",
+        groups: [{ duration: "12 months", courses: [] }],
+      },
+      certification: {
+        label: "Certification Course",
+        groups: [
+          { duration: "3 months", courses: [] },
+          { duration: "4 months", courses: [] },
+          { duration: "6 months", courses: [] },
+        ],
+      },
+      shortTerm: {
+        label: "Short Term Course",
+        groups: [{ duration: "1 to 2 months", courses: [] }],
+      },
+    },
   },
   {
+    id: "data-science",
     title: "Data Science",
     description: "Master Python, predictive modeling, machine learning and big data.",
     icon: "science",
-    courses: [
-      { title: "Diploma in Data Science & AI", href: "/courses/diploma-in-data-science-and-ai", terms: ["long"] },
-      { title: "Advanced Data Science & AI", href: "/courses/advanced-certification-in-data-science-and-ai", terms: ["short"] },
-      { title: "Data Science & Analytics", href: "/courses/data-science-analytics", terms: ["short"] },
-      { title: "Diploma in Machine Learning & AI", href: "/courses/diploma-in-machine-learning-and-ai", terms: ["long"] },
-    ],
+    types: {
+      degree: {
+        label: "Degree Course",
+        groups: [
+          { duration: "3 year graduation", courses: [] },
+          { duration: "2 year post graduation", courses: [] },
+        ],
+      },
+      diploma: {
+        label: "Diploma Course",
+        groups: [{ duration: "12 months", courses: [] }],
+      },
+      certification: {
+        label: "Certification Course",
+        groups: [
+          { duration: "3 months", courses: [] },
+          { duration: "4 months", courses: [] },
+          { duration: "6 months", courses: [] },
+        ],
+      },
+      shortTerm: {
+        label: "Short Term Course",
+        groups: [{ duration: "1 to 2 months", courses: [] }],
+      },
+    },
   },
   {
-    title: "Cyber Security & Ethical Hacking",
+    id: "cyber-security",
+    title: "Cyber Security and Ethical Hacking",
     description: "Learn to protect systems, networks, investigate breaches and forensic defense.",
     icon: "security",
-    courses: [
-      { title: "Foundation in Cyber Security & Ethical Hacking", href: "/courses/foundation-in-cyber-security-and-ethical-hacking", terms: ["short"] },
-      { title: "Advanced Cyber Security & Ethical Hacking", href: "/courses/advanced-certification-in-cyber-security-and-ethical-hacking", terms: ["short"] },
-      { title: "Expert Cyber Security & Ethical Hacking", href: "/courses/expert-training-in-cyber-security-and-ethical-hacking", terms: ["long"] },
-      { title: "Digital Forensics & Cyber Investigation", href: "/courses/certification-in-digital-forensic-and-cyber-investigation", terms: ["short"] },
-      { title: "Bug Bounty", href: "/courses/expert-training-in-bug-bounty", terms: ["short"] },
-      { title: "Ethical Hacking & Digital Forensics", href: "/courses/ethical-hacking-and-digital-forensics-course", terms: ["long"] },
-    ],
+    types: {
+      degree: {
+        label: "Degree Course",
+        groups: [
+          { duration: "3 year graduation", courses: [] },
+          { duration: "2 year post graduation", courses: [] },
+        ],
+      },
+      diploma: {
+        label: "Diploma Course",
+        groups: [{ duration: "12 months", courses: [] }],
+      },
+      certification: {
+        label: "Certification Course",
+        groups: [
+          { duration: "3 months", courses: [] },
+          { duration: "4 months", courses: [] },
+          { duration: "6 months", courses: [] },
+        ],
+      },
+      shortTerm: {
+        label: "Short Term Course",
+        groups: [{ duration: "1 to 2 months", courses: [] }],
+      },
+    },
   },
   {
-    title: "Artificial Intelligence & ML",
+    id: "ai-ml",
+    title: "Artificial Intelligence and ML",
     description: "Turn deep learning, LLMs and GenAI tools into practical skills.",
     icon: "data",
-    courses: [
-      { title: "Advanced Gen AI & Prompt Engineering", href: "/courses/advanced-certification-in-genai-and-prompt-engineering", terms: ["short"] },
-      { title: "Diploma in Gen AI & Prompt Engineering", href: "/courses/diploma-in-genai-and-prompt-engineering", terms: ["long"] },
-      { title: "Diploma in Machine Learning & AI", href: "/courses/diploma-in-machine-learning-and-ai", terms: ["long"] },
-      { title: "Advanced Machine Learning & AI", href: "/courses/advanced-certification-in-machine-learning-and-ai", terms: ["short"] },
-    ],
+    types: {
+      degree: {
+        label: "Degree Course",
+        groups: [
+          { duration: "3 year graduation", courses: [] },
+          { duration: "2 year post graduation", courses: [] },
+        ],
+      },
+      diploma: {
+        label: "Diploma Course",
+        groups: [{ duration: "12 months", courses: [] }],
+      },
+      certification: {
+        label: "Certification Course",
+        groups: [
+          { duration: "3 months", courses: [] },
+          { duration: "4 months", courses: [] },
+          { duration: "6 months", courses: [] },
+        ],
+      },
+      shortTerm: {
+        label: "Short Term Course",
+        groups: [{ duration: "1 to 2 months", courses: [] }],
+      },
+    },
   },
 ];
 
-const courseTerms = [
-  { id: "short", label: "Short Term Course", duration: "6 Months" },
-  { id: "long", label: "Long Term Course", duration: "1 Year" },
-];
+const courseTypeOrder = ["degree", "diploma", "certification", "shortTerm"];
 
 const indianUniversityStates = [
   {
@@ -433,6 +564,7 @@ export default function PublicNavbar() {
   const [openMenu, setOpenMenu] = useState(null);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [selectedDomain, setSelectedDomain] = useState(0);
+  const [selectedGroupByType, setSelectedGroupByType] = useState({});
   const [selectedState, setSelectedState] = useState(0);
   const [selectedCountry, setSelectedCountry] = useState(0);
   const [isMobileViewport, setIsMobileViewport] = useState(false);
@@ -513,18 +645,33 @@ export default function PublicNavbar() {
       : event.key === "ArrowUp" || event.key === "ArrowLeft" ? -1 : 0;
     if (keyDirection) {
       event.preventDefault();
-      const nextIndex = (index + keyDirection + courseGroups.length) % courseGroups.length;
+      const nextIndex = (index + keyDirection + courseMenuCategories.length) % courseMenuCategories.length;
       setSelectedDomain(nextIndex);
       domainTabRefs.current[nextIndex]?.focus();
     } else if (event.key === "Home" || event.key === "End") {
       event.preventDefault();
-      const nextIndex = event.key === "Home" ? 0 : courseGroups.length - 1;
+      const nextIndex = event.key === "Home" ? 0 : courseMenuCategories.length - 1;
       setSelectedDomain(nextIndex);
       domainTabRefs.current[nextIndex]?.focus();
     }
   };
 
-  const activeGroup = courseGroups[selectedDomain];
+  const activeCategory = courseMenuCategories[selectedDomain];
+
+  const getSelectedGroupIdx = (categoryId, typeKey, typeObj) => {
+    const key = `${categoryId}:${typeKey}`;
+    if (typeof selectedGroupByType[key] === "number") {
+      return selectedGroupByType[key];
+    }
+    return typeObj.defaultGroupIndex ?? 0;
+  };
+
+  const handleSelectDurationChip = (categoryId, typeKey, groupIndex) => {
+    setSelectedGroupByType((prev) => ({
+      ...prev,
+      [`${categoryId}:${typeKey}`]: groupIndex,
+    }));
+  };
 
   return (
     <>
@@ -626,11 +773,11 @@ export default function PublicNavbar() {
               </button>
               <div className="site-course-menu" id="site-course-menu" role="dialog" aria-label="Browse courses">
                 <div className="site-course-tabs" role="tablist" aria-label="Course domains" aria-orientation={isMobileViewport ? "horizontal" : "vertical"}>
-                  {courseGroups.map((group, index) => (
+                  {courseMenuCategories.map((group, index) => (
                     <button
                       className={`site-domain-tab${selectedDomain === index ? " is-selected" : ""}`}
                       id={`course-domain-tab-${index}`}
-                      key={group.title}
+                      key={group.id}
                       ref={(element) => { domainTabRefs.current[index] = element; }}
                       type="button"
                       role="tab"
@@ -655,25 +802,68 @@ export default function PublicNavbar() {
                 </div>
                 <section className="site-course-panel" id="course-domain-panel" role="tabpanel" aria-labelledby={`course-domain-tab-${selectedDomain}`} key={selectedDomain}>
                   <div className="site-course-panel-heading">
-                    <h2>{activeGroup.title}</h2>
-                    <p>Explore courses by duration</p>
+                    <h2>{activeCategory.title}</h2>
+                    <p>Explore courses by type</p>
                   </div>
-                  <div className="site-course-term-columns">
-                    {courseTerms.map((term) => {
-                      const termCourses = activeGroup.courses.filter((course) => course.terms.includes(term.id));
+                  <div className="site-course-term-columns site-course-type-grid">
+                    {courseTypeOrder.map((typeKey) => {
+                      const typeObj = activeCategory.types[typeKey];
+                      const activeGroupIdx = getSelectedGroupIdx(activeCategory.id, typeKey, typeObj);
+                      const activeChipGroup = typeObj.groups[activeGroupIdx] || typeObj.groups[0];
+                      const coursesList = activeChipGroup?.courses || [];
+
                       return (
-                        <section className="site-course-term-column" key={term.id}>
+                        <section className="site-course-term-column site-course-type-card" key={typeKey}>
                           <header className="site-course-term-heading">
                             <span className="site-term-indicator" aria-hidden="true" />
-                            <div><h3>{term.label}</h3><p>{termCourses.length} courses - {term.duration}</p></div>
-                          </header>
-                          {termCourses.length > 0 ? (
-                            <div className="site-course-list">
-                              {termCourses.map(({ title, href }) => (
-                                <a className="site-course-link" href={href} key={href}><span>{title}</span><span className="site-course-arrow" aria-hidden="true">&rsaquo;</span></a>
-                              ))}
+                            <div>
+                              <h3>{typeObj.label}</h3>
+                              <p>
+                                {coursesList.length} {coursesList.length === 1 ? "course" : "courses"} - {activeChipGroup.duration}
+                              </p>
                             </div>
-                          ) : <p className="site-course-empty">No courses available.</p>}
+                          </header>
+
+                          <div className="site-duration-chips" role="tablist" aria-label={`${typeObj.label} duration`}>
+                            {typeObj.groups.map((grp, grpIdx) => (
+                              <button
+                                key={grp.duration}
+                                type="button"
+                                role="tab"
+                                aria-selected={activeGroupIdx === grpIdx}
+                                className={`site-duration-chip${activeGroupIdx === grpIdx ? " is-active" : ""}`}
+                                onClick={() => handleSelectDurationChip(activeCategory.id, typeKey, grpIdx)}
+                              >
+                                {grp.duration}
+                              </button>
+                            ))}
+                          </div>
+
+                          {coursesList.length > 0 ? (
+                            <div className="site-course-list">
+                              {coursesList.map((course) =>
+                                course.href ? (
+                                  <a
+                                    className="site-course-link"
+                                    href={course.href}
+                                    key={`${typeKey}-${course.title}`}
+                                    target={course.external ? "_blank" : undefined}
+                                    rel={course.external ? "noopener noreferrer" : undefined}
+                                  >
+                                    <span>{course.title}</span>
+                                    <span className="site-course-arrow" aria-hidden="true">&rsaquo;</span>
+                                  </a>
+                                ) : (
+                                  <div className="site-course-link site-course-link-static" key={`${typeKey}-${course.title}`}>
+                                    <span>{course.title}</span>
+                                    <span className="site-course-arrow" aria-hidden="true">&rsaquo;</span>
+                                  </div>
+                                )
+                              )}
+                            </div>
+                          ) : (
+                            <div className="empty-slot">Courses coming soon</div>
+                          )}
                         </section>
                       );
                     })}
